@@ -1,0 +1,32 @@
+{% extends "f1app/base.html" %}
+{% block content %}
+
+<h2>Formulari Escuderia ({{ modo }})</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <h3>Dades escuderia</h3>
+  {{ form.as_p }}
+
+  <h3>Pilots</h3>
+  {{ formset.management_form }}
+
+{% for f in formset %}
+  {{ f.id }}  <!-- IMPORTANTÍSIMO: ID oculto del piloto existente -->
+
+  <p>
+    <strong>Nom {{ forloop.counter }}:</strong>
+    {{ f.nombre }}
+
+    {% if f.instance.pk %}
+      {{ f.DELETE }} <span>Eliminar</span>
+    {% endif %}
+  </p>
+{% endfor %}
+
+  <button type="submit">Guardar</button>
+</form>
+
+<a href="{% url 'lista' %}">Tornar</a>
+{% endblock %}

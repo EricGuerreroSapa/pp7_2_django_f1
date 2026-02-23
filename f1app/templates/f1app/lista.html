@@ -1,0 +1,18 @@
+{% extends "f1app/base.html" %}
+{% block content %}
+
+<a href="{% url 'crear' %}">➕ Crear nova escuderia</a>
+
+{% for e in escuderias %}
+<div class="card">
+    <h2>{{ e.nombre }}</h2>
+    <p><strong>Director:</strong> {{ e.director }}</p>
+    <p><strong>Any fundació:</strong> {{ e.any_fundacion }}</p>
+
+    <a href="{% url 'detalle' e.pk %}">Veure detall</a> |
+    <a href="{% url 'editar' e.pk %}">Editar</a> |
+    <a href="{% url 'eliminar' e.pk %}">Eliminar</a>
+</div>
+{% endfor %}
+
+{% endblock %}

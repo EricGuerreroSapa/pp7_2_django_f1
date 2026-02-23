@@ -1,0 +1,22 @@
+{% extends "f1app/base.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>{{ escuderia.nombre }}</h2>
+    <p><strong>Director:</strong> {{ escuderia.director }}</p>
+    <p><strong>Any fundació:</strong> {{ escuderia.any_fundacion }}</p>
+
+    <h3>Pilots</h3>
+    <ul>
+        {% for piloto in escuderia.pilotos.all %}
+            <li>{{ piloto.nombre }}</li>
+        {% empty %}
+            <li>No hi ha pilots.</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="{% url 'editar' escuderia.pk %}">Editar</a>
+</div>
+
+{% endblock %}
